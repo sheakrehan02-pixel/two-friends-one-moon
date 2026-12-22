@@ -32,7 +32,7 @@ label{display:block;font-weight:700;margin-bottom:6px}
 :focus-visible{outline:3px solid var(--peach);outline-offset:3px}
 section{margin-bottom:96px}
 .turn{text-align:center;margin:14px 0 0;min-height:1.5em}
-.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;margin-bottom:22px;max-width:760px}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px 32px;margin-bottom:22px;max-width:760px}
 table{border-collapse:collapse;width:100%;max-width:880px}
 td,th{text-align:left;padding:11px 18px 11px 0;border-top:2px solid #ffffff2e;vertical-align:top}
 th{font-weight:700;border-top:0}
@@ -48,7 +48,7 @@ li::marker{font-family:Bagel;color:var(--peach);font-size:1.2em}
 #answer b.big{font:400 clamp(44px,7vw,84px)/1 Bagel,system-ui;display:block;color:var(--peach);margin-bottom:10px}
 .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
 footer{padding:0 0 56px;font-size:17px;opacity:.86}
-@media(max-width:780px){body{font-size:18px}.hero{grid-template-columns:minmax(0,1fr);margin-bottom:64px}.hero .say{font-size:21px}section{margin-bottom:68px}.pair{gap:14px}.shot{padding:10px;border-radius:18px}td,th{padding-right:10px}.drop{padding:10px 14px;font-size:16px}}
+@media(max-width:780px){h1{margin-bottom:18px}.time{grid-column:1/-1}body{font-size:18px}.hero{grid-template-columns:minmax(0,1fr);margin-bottom:64px}.hero .say{font-size:21px}section{margin-bottom:68px}.pair{gap:14px}.shot{padding:10px;border-radius:18px}td,th{padding-right:10px}.drop{padding:10px 14px;font-size:16px}}
 </style>
 </head>
 <body>
@@ -88,7 +88,7 @@ footer{padding:0 0 56px;font-size:17px;opacity:.86}
     <div class="pair">
       <div class="shot"><canvas id="ca" width="480" height="480" aria-label="Your photo"></canvas><label class="drop">Your photo<input type="file" accept="image/*" id="fa"></label></div>
       <div class="shot"><canvas id="cb" width="480" height="480" aria-label="Your friend’s photo"></canvas><label class="drop">Your friend’s<input type="file" accept="image/*" id="fb"></label></div>
-      <div><label for="when">When, on this device’s clock</label><input type="datetime-local" id="when"></div>
+      <div class="time"><label for="when">When, on this device’s clock</label><input type="datetime-local" id="when"></div>
     </div>
     <div class="acts"><button class="go" id="go">How far is it?</button><button id="demo" aria-pressed="false">Try it with pretend photos</button></div>
     <div id="answer" aria-live="polite"></div>
