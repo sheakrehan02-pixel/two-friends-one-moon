@@ -1,0 +1,7 @@
+{
+  "name": "two-friends-one-moon",
+  "private": true,
+  "license": "MIT",
+  "scripts": { "test": "node --test tests/test.js", "benchmark": "node tests/benchmark.js" },
+  "devDependencies": { "jpeg-js": "^0.4.4" }
+}

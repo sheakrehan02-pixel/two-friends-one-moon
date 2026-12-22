@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Two Friends, One Moon</title>
+<meta name="description" content="Measure how far away the Moon is with two phone photos, taken at the same moment in two far-apart places.">
+<style>
+@font-face{font-family:Bagel;src:url(fonts/bagel-fat-one-latin-400-normal.woff2)}
+@font-face{font-family:Karla;src:url(fonts/karla-latin-400-normal.woff2)}
+@font-face{font-family:Karla;font-weight:700;src:url(fonts/karla-latin-700-normal.woff2)}
+:root{--dusk:#3d4f86;--deep:#2b3a69;--moon:#f6efd9;--peach:#ffbe98}
+*{box-sizing:border-box}
+body{margin:0;background:var(--dusk);color:var(--moon);font:20px/1.5 Karla,system-ui,sans-serif}
+main,footer{width:min(1080px,100% - 40px);margin:auto}
+h1,h2{font-family:Bagel,system-ui;font-weight:400;line-height:.98;margin:0}
+h1{font-size:clamp(54px,9.4vw,116px);padding-top:44px}
+h2{font-size:clamp(34px,4.6vw,52px);margin-bottom:18px}
+p{margin:0 0 16px;max-width:60ch}
+a{color:var(--peach);text-underline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:20px 56px;align-items:center;margin-bottom:96px}
+.hero .say{font-size:24px;line-height:1.42}
+#sky{width:100%;max-width:520px;aspect-ratio:1;display:block;margin:auto}
+.who{display:flex;gap:10px;justify-content:center;margin-top:-2px;flex-wrap:wrap}
+button,select,input,.drop{font:700 18px Karla,system-ui;color:var(--deep);background:var(--moon);border:0;border-radius:999px;padding:11px 20px}
+button{cursor:pointer}
+button:hover,.drop:hover{background:#fff}
+button[aria-pressed=false]{background:none;color:var(--moon);box-shadow:inset 0 0 0 2px var(--moon)}
+button.go{background:var(--peach);font-size:21px;padding:14px 28px}
+select,input{border-radius:12px;width:100%;padding:11px 12px;font-weight:400}
+label{display:block;font-weight:700;margin-bottom:6px}
+:focus-visible{outline:3px solid var(--peach);outline-offset:3px}
+section{margin-bottom:96px}
+.turn{text-align:center;margin:14px 0 0;min-height:1.5em}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px 32px;margin-bottom:22px;max-width:760px}
+table{border-collapse:collapse;width:100%;max-width:880px}
+td,th{text-align:left;padding:11px 18px 11px 0;border-top:2px solid #ffffff2e;vertical-align:top}
+th{font-weight:700;border-top:0}
+ol{padding-left:1.3em;margin:0;max-width:62ch}
+li{margin-bottom:12px;padding-left:6px}
+li::marker{font-family:Bagel;color:var(--peach);font-size:1.2em}
+.shot{background:var(--deep);border-radius:26px;padding:18px;text-align:center}
+.shot canvas{width:100%;aspect-ratio:1;border-radius:16px;display:block;background:#1d2850}
+.drop{display:inline-block;margin-top:14px;cursor:pointer}
+.drop input{position:absolute;opacity:0;width:1px;height:1px}
+.drop:focus-within{outline:3px solid var(--peach);outline-offset:3px}
+#answer{margin-top:28px;min-height:3em;font-size:22px;max-width:60ch}
+#answer b.big{font:400 clamp(44px,7vw,84px)/1 Bagel,system-ui;display:block;color:var(--peach);margin-bottom:10px}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+footer{padding:0 0 56px;font-size:17px;opacity:.86}
+@media(max-width:780px){body{font-size:18px}.hero{grid-template-columns:minmax(0,1fr);margin-bottom:64px}.hero .say{font-size:21px}section{margin-bottom:68px}.pair{gap:14px}.shot{padding:10px;border-radius:18px}td,th{padding-right:10px}.drop{padding:10px 14px;font-size:16px}}
+</style>
+</head>
+<body>
+<main>
+  <h1>Two friends,<br>one Moon</h1>
+  <div class="hero">
+    <div class="say">
+      <p>You and someone far away photograph the Moon at the same moment. Its face is turned a tiny bit differently for each of you.</p>
+      <p>That tiny turn tells you how far away it is. You don’t need a telescope, and you don’t need stars. Two phones will do.</p>
+    </div>
+    <div>
+      <canvas id="sky" width="640" height="640" role="img" aria-label="The Moon as seen from two cities, one after the other"></canvas>
+      <div class="who"><button id="seeA" aria-pressed="true">Dallas</button><button id="seeB" aria-pressed="false">London</button></div>
+      <p class="turn" id="turn" style="max-width:none"></p>
+    </div>
+  </div>
+
+  <section>
+    <h2>When can you both see it?</h2>
+    <div class="pair"><div><label for="a">You</label><select id="a"></select></div><div><label for="b">Your friend</label><select id="b"></select></div></div>
+    <div id="plan" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Take the photos</h2>
+    <ol>
+      <li>Call each other and count down. Within a minute is fine.</li>
+      <li>Zoom in at least 5 times. The Moon should be as wide as your thumb on the screen.</li>
+      <li>Tap the Moon and drag the brightness down until you can see the dark patches. A white blob won’t work.</li>
+      <li>On a Samsung, turn off Scene Optimizer. It <a href="https://www.engadget.com/samsung-explains-its-fake-moon-photos-170233896.html">adds Moon detail with AI</a>, and we want the real one.</li>
+      <li>Send each other the original file. Screenshots and chat apps shrink it.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h2>Measure it</h2>
+    <div class="pair">
+      <div class="shot"><canvas id="ca" width="480" height="480" aria-label="Your photo"></canvas><label class="drop">Your photo<input type="file" accept="image/*" id="fa"></label></div>
+      <div class="shot"><canvas id="cb" width="480" height="480" aria-label="Your friend’s photo"></canvas><label class="drop">Your friend’s<input type="file" accept="image/*" id="fb"></label></div>
+      <div><label for="when">When, on this device’s clock</label><input type="datetime-local" id="when"></div>
+    </div>
+    <div class="acts"><button class="go" id="go">How far is it?</button><button id="demo" aria-pressed="false">Try it with pretend photos</button></div>
+    <div id="answer" aria-live="polite"></div>
+  </section>
+
+  <section>
+    <h2>Why it works</h2>
+    <p>Hold your thumb close to your face and close one eye, then the other. You see a little more of one side of it each time. Hold it at arm’s length and the change almost disappears.</p>
+    <p>You and your friend are two eyes thousands of miles apart, and the Moon is the thumb. The page finds the edge of the Moon in each photo, then turns one face until its dark patches line up with the other. For Dallas and London that turn is about one degree.</p>
+    <p>We tested it on 128 pretend phone photo pairs with blur, noise and tilt. When the Moon was about 220 pixels across, half the answers were within 3%. At 90 pixels across, half were off by more than 6%. <strong>It hasn’t been tried on real photos yet.</strong> If you’re first, <a href="https://github.com/sheakrehan02-pixel/two-friends-one-moon/issues">tell us what you got</a>.</p>
+  </section>
+</main>
+<footer>Made by Rehan Sheak. Your photos never leave your phone. The page uses the direction of the Moon at that moment, but not its distance, until it checks your answer.</footer>
+<script src="astronomy.min.js"></script><script src="moon.js"></script><script src="camera.js"></script><script src="page.js"></script>
+</body>
+</html>
