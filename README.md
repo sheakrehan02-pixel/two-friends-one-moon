@@ -37,7 +37,7 @@ All pairs were Dallas with Santiago, London, Honolulu or Madrid. I set the metho
 
 ## Has this been done before?
 
-Measuring the Moon this way is more than 2,000 years old, and [students have done it](https://eric.ed.gov/?id=EJ825949) by comparing the Moon with background stars. NASA [shows the face turning](https://svs.gsfc.nasa.gov/5320/) between Tokyo and Houston. I couldn't find anyone getting the distance from the face alone in two ordinary photos. If you know of one, please open an issue.
+Measuring the Moon this way is more than 2,000 years old, and [students have done it](https://eric.ed.gov/?id=EJ825949) by comparing the Moon with background stars. In March 2026, an MIT Media Lab student [made a 3D picture of the Moon](https://www.media.mit.edu/projects/earth-is-the-oldest-stereoscope/overview/) from telescope photos taken at the same moment in Boston and Santiago. NASA [shows the face turning](https://svs.gsfc.nasa.gov/5320/) between Tokyo and Houston. I couldn't find anyone getting the distance from the face alone in two ordinary photos. If you know of one, please open an issue.
 
 ## Files
 
