@@ -6,7 +6,7 @@ You and a friend each see the Moon's face turned a tiny bit differently. For Dal
 
 Open `docs/index.html` through any web server, such as `python -m http.server`. It also tells you when both of you can see the Moon. Your photos stay on your device.
 
-**It hasn't been tried on real photos yet.** Every number below comes from pretend photos.
+**Where it stands:** it reads the turn correctly on real photos. Nobody has used it yet to get the distance, because that takes two photos from the same moment.
 
 ## How it works
 
@@ -27,6 +27,14 @@ Open `docs/index.html` through any web server, such as `python -m http.server`. 
 
 All pairs were Dallas with Santiago, London, Honolulu or Madrid. I set the method's knobs on pretend photos made the same way, so expect real ones to do worse.
 
+### On real photos
+
+`npm run real` compares seven public photos from Germany, France, South Africa, Malaysia, Taiwan and Turkey. They weren't taken at the same moment, so they can't give a distance. But the Moon rocks by a few degrees over a month and astronomers know exactly how much, so the right turn is known for every pair.
+
+Over nine pairs the typical error was **0.13 degrees** and the worst was 0.23, with the Moon only 200 pixels across. Dallas and London are at most about 1.2 degrees apart, so one good pair should land roughly 11% from the true distance, and a bad one 20%. That's worse than the pretend photos promised. Several pairs averaged together should do better.
+
+Seven photos isn't many, the nine pairs share them, and most were taken with real cameras and not phones. The photos and credits are in `tests/real`.
+
 ## What will go wrong
 
 - **Overexposed photos.** If the dark patches are washed out, there's nothing to line up. The page says so.
@@ -37,7 +45,7 @@ All pairs were Dallas with Santiago, London, Honolulu or Madrid. I set the metho
 
 ## Has this been done before?
 
-Measuring the Moon this way is more than 2,000 years old, and [students have done it](https://eric.ed.gov/?id=EJ825949) by comparing the Moon with background stars. In March 2026, an MIT Media Lab student [made a 3D picture of the Moon](https://www.media.mit.edu/projects/earth-is-the-oldest-stereoscope/overview/) from telescope photos taken at the same moment in Boston and Santiago. NASA [shows the face turning](https://svs.gsfc.nasa.gov/5320/) between Tokyo and Houston. I couldn't find anyone getting the distance from the face alone in two ordinary photos. If you know of one, please open an issue.
+Measuring the Moon this way is more than 2,000 years old, and [students have done it](https://eric.ed.gov/?id=EJ825949) by comparing the Moon with background stars. In March 2026, an MIT Media Lab student [made a 3D picture of the Moon](https://www.media.mit.edu/projects/earth-is-the-oldest-stereoscope/overview/) from telescope photos taken at the same moment in Boston and Santiago. NASA [shows the face turning](https://svs.gsfc.nasa.gov/5320/) between Tokyo and Houston. People on the [Metabunk forum](https://www.metabunk.org/threads/using-moon-viewing-angles-to-demonstrate-a-distant-moon.12879/) worked out the same idea by hand, shifting one feature on the Moon's face. What's added here is doing it automatically on ordinary photos, telling you when to shoot, and testing how wrong it is.
 
 ## Files
 
@@ -46,7 +54,7 @@ Measuring the Moon this way is more than 2,000 years old, and [students have don
 | `docs/moon.js` | Finding the edge, turning the globe, solving the triangle, planning |
 | `docs/camera.js` | The pretend phone camera, used by the demo and the tests |
 | `docs/page.js` | The page itself |
-| `tests/` | `npm test` and `npm run benchmark` |
+| `tests/` | `npm test`, `npm run benchmark` and `npm run real` |
 
 Astronomy by [Astronomy Engine](https://github.com/cosinekitty/astronomy) (MIT). Moon map from the [three.js](https://github.com/mrdoob/three.js) examples (MIT). Fonts are Bagel Fat One and Karla (Open Font License).
 
